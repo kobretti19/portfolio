@@ -8,7 +8,6 @@ import { FaArrowRight } from "react-icons/fa";
 const LandingSection = () => {
   return (
     <div id="home" className="relative h-screen overflow-hidden p-8">
-      {/* Header  */}
       <Header />
 
       {/* Show magnetic fancy button on small screens and hide it on md screens */}
@@ -18,12 +17,10 @@ const LandingSection = () => {
         </MagneticWrapper>
       </div>
 
-      {/* Live Clock */}
       <div className="absolute left-10 bottom-10 xs:left-0 xs:bottom-0 sm:left-auto sm:right-10 sm:bottom-10">
         <LiveClock timeZone="Europe/Zurich" />
       </div>
 
-      {/* Slogan */}
       <div className="absolute lg:top-1/2 top-2/3 left-1/2 -translate-x-1/2 -translate-y-1/2 mt-8 leading-[14vw] lg:leading-[10vw] 2xl:leading-[9rem] font-medium h-[39rem] tracking-[-0.3rem]">
         <div className="flex flex-col justify-center items-center text-primary-foreground text-[16vw] lg:text-[14rem] 2xl:text-[12rem] uppercase">
           <div>
@@ -46,7 +43,6 @@ const LandingSection = () => {
           </div>
         </div>
 
-        {/* Magnetic scroll down */}
         <MagneticWrapper className="absolute left-1/2 -translate-x-1/2 bottom-[8rem] md:bottom-[4rem] 2xl:-bottom-10">
           <ScrollDown />
         </MagneticWrapper>

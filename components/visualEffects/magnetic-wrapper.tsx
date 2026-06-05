@@ -10,26 +10,23 @@ interface MagneticWrapperProps {
 const MagneticWrapper: FC<MagneticWrapperProps> = ({ children, className }) => {
   const ref = useRef<HTMLDivElement>(null);
   const [position, setPosition] = useState({ x: 0, y: 0 });
-  const { x, y } = position;
+
   const handleMouse = (e: React.MouseEvent) => {
-    const { clientX, clientY } = e;
-    const boundingReact = ref?.current?.getBoundingClientRect();
-    if (boundingReact) {
-      const { width, height, top, left } = boundingReact;
-      const middleX = clientX - (left + width / 2);
-      const middleY = clientY - (top + height / 2);
-      setPosition({ x: middleX, y: middleY });
-    }
+    const rect = ref.current?.getBoundingClientRect();
+    if (!rect) return;
+    setPosition({
+      x: e.clientX - (rect.left + rect.width / 2),
+      y: e.clientY - (rect.top + rect.height / 2),
+    });
   };
-  const reset = () => {
-    setPosition({ x: 0, y: 0 });
-  };
+
+  const reset = () => setPosition({ x: 0, y: 0 });
 
   return (
     <motion.div
       className={cn("relative", className)}
       ref={ref}
-      animate={{ x, y }}
+      animate={position}
       transition={{ type: "spring", stiffness: 150, damping: 15, mass: 0.1 }}
       onMouseMove={handleMouse}
       onMouseLeave={reset}

@@ -16,13 +16,9 @@ const Card: FC<CardProps> = ({ title, children, className }) => {
       )}
     >
       <div className='flex flex-col gap-y-6'>
-        {/* {Title} */}
-        {title ? (
-          <div className='font-pixel'>
-            <p className='uppercase text-lg'>{title}</p>
-          </div>
-        ) : null}
-        {/* {Children } */}
+        {title && (
+          <p className='font-pixel uppercase text-lg'>{title}</p>
+        )}
         {children}
       </div>
     </div>

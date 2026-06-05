@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { projectFinishedGalleryImages } from '@/data/featured';
 import FeaturedCard from '../cards/featured/featured-card';
 import { cn } from '@/lib/utils';
@@ -9,9 +9,6 @@ const ExpandableFeatured = () => {
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
   const modalRef = useRef<HTMLDivElement>(null);
 
-  const handleMouseEnter = (index: number) => setActiveIndex(index);
-  const handleMouseLeave = () => setActiveIndex(null);
-
   const handleClick = (index: number) => {
     setActiveIndex(index);
     setModalImages(projectFinishedGalleryImages[index].images);
@@ -20,44 +17,36 @@ const ExpandableFeatured = () => {
 
   const closeModal = () => setModalImages(null);
 
-  const prevImage = (e: React.MouseEvent) => {
-    e.stopPropagation();
-    if (!modalImages) return;
-    setCurrentImageIndex((prev) =>
-      prev === 0 ? modalImages.length - 1 : prev - 1
-    );
-  };
+  const stepImage = useCallback(
+    (direction: 1 | -1) => {
+      setCurrentImageIndex((prev) => {
+        if (!modalImages) return prev;
+        const length = modalImages.length;
+        return (prev + direction + length) % length;
+      });
+    },
+    [modalImages]
+  );
 
-  const nextImage = (e: React.MouseEvent) => {
+  const handleArrowClick = (direction: 1 | -1) => (e: React.MouseEvent) => {
     e.stopPropagation();
-    if (!modalImages) return;
-    setCurrentImageIndex((prev) =>
-      prev === modalImages.length - 1 ? 0 : prev + 1
-    );
+    stepImage(direction);
   };
 
   useEffect(() => {
     if (!modalImages) return;
 
     const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') {
-        closeModal();
-      } else if (e.key === 'ArrowLeft') {
-        setCurrentImageIndex((prev) =>
-          prev === 0 ? modalImages.length - 1 : prev - 1
-        );
-      } else if (e.key === 'ArrowRight') {
-        setCurrentImageIndex((prev) =>
-          prev === modalImages.length - 1 ? 0 : prev + 1
-        );
-      }
+      if (e.key === 'Escape') closeModal();
+      else if (e.key === 'ArrowLeft') stepImage(-1);
+      else if (e.key === 'ArrowRight') stepImage(1);
     };
 
     document.addEventListener('keydown', handleKeyDown);
     modalRef.current?.focus();
 
     return () => document.removeEventListener('keydown', handleKeyDown);
-  }, [modalImages]);
+  }, [modalImages, stepImage]);
 
   return (
     <>
@@ -66,15 +55,14 @@ const ExpandableFeatured = () => {
           <div
             key={i}
             className={cn(
-              'relative w-full transition-all duration-300 ease-in-out cursor-pointer',
+              'relative w-full transition-all duration-300 ease-in-out cursor-pointer h-auto overflow-hidden rounded-lg',
               'lg:origin-center lg:h-[540px]',
               activeIndex === i
                 ? 'lg:w-[40%] scale-105 shadow-2xl'
-                : 'lg:w-[33.33%] lg:scale-100 lg:shadow-none',
-              'h-auto overflow-hidden rounded-lg'
+                : 'lg:w-[33.33%] lg:scale-100 lg:shadow-none'
             )}
-            onMouseEnter={() => handleMouseEnter(i)}
-            onMouseLeave={handleMouseLeave}
+            onMouseEnter={() => setActiveIndex(i)}
+            onMouseLeave={() => setActiveIndex(null)}
             onClick={() => handleClick(i)}
           >
             <FeaturedCard
@@ -107,25 +95,26 @@ const ExpandableFeatured = () => {
             {modalImages.length > 1 && (
               <>
                 <button
-                  onClick={prevImage}
+                  onClick={handleArrowClick(-1)}
                   aria-label='Previous image'
                   className='absolute top-1/2 left-2 transform -translate-y-1/2 text-white text-3xl font-bold px-3 py-1 bg-black bg-opacity-50 rounded-full'
                 >
                   ‹
                 </button>
                 <button
-                  onClick={nextImage}
+                  onClick={handleArrowClick(1)}
                   aria-label='Next image'
                   className='absolute top-1/2 right-2 transform -translate-y-1/2 text-white text-3xl font-bold px-3 py-1 bg-black bg-opacity-50 rounded-full'
                 >
                   ›
                 </button>
+                <div
+                  className='absolute bottom-2 left-1/2 transform -translate-x-1/2 text-white text-sm'
+                  aria-live='polite'
+                >
+                  {currentImageIndex + 1} / {modalImages.length}
+                </div>
               </>
-            )}
-            {modalImages.length > 1 && (
-              <div className='absolute bottom-2 left-1/2 transform -translate-x-1/2 text-white text-sm' aria-live='polite'>
-                {currentImageIndex + 1} / {modalImages.length}
-              </div>
             )}
           </div>
         </div>
