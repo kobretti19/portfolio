@@ -11,7 +11,9 @@ const Card: FC<CardProps> = ({ title, children, className }) => {
   return (
     <div
       className={cn(
-        'relative bg-primary-background w-full h-fit rounded-2xl border-border p-6 text-primary-foreground overflow-hidden',
+        'relative bg-primary-background w-full h-fit rounded-2xl border border-border p-6 text-primary-foreground overflow-hidden',
+        'transition-all duration-300 ease-out',
+        'hover:border-blue-joust/25 hover:shadow-blue-glow',
         className
       )}
     >
