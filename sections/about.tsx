@@ -59,19 +59,19 @@ const AboutSection = () => {
         animate={isInView ? 'show' : 'hidden'}
         className='grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 py-8'
       >
-        {/* Row 1: Background (wide) + Resume */}
-        <BentoItem className='md:col-span-2 lg:col-span-2' id='background'>
+        {/* Row 1: Me + Background + Resume */}
+        <BentoItem>
+          <MeCard />
+        </BentoItem>
+        <BentoItem id='background'>
           <BackgroundCard />
         </BentoItem>
         <BentoItem>
           <ResumeCard />
         </BentoItem>
 
-        {/* Row 2: MeCard + Stack (wide) */}
-        <BentoItem>
-          <MeCard />
-        </BentoItem>
-        <BentoItem className='md:col-span-1 lg:col-span-2' id='stack'>
+        {/* Row 2: Stack full width */}
+        <BentoItem className='md:col-span-2 lg:col-span-3' id='stack'>
           <StackCard />
         </BentoItem>
 
@@ -86,7 +86,7 @@ const AboutSection = () => {
           <EducationCard />
         </BentoItem>
 
-        {/* Row 4: Certifications (full width) */}
+        {/* Row 4: Certifications full width */}
         <BentoItem className='md:col-span-2 lg:col-span-3' id='certifications'>
           <CertificationsCard />
         </BentoItem>
