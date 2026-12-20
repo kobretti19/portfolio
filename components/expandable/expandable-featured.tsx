@@ -57,8 +57,9 @@ const ExpandableFeatured = () => {
             className={cn(
               'relative w-full transition-all duration-300 ease-in-out cursor-pointer h-auto overflow-hidden rounded-lg',
               'lg:origin-center lg:h-[540px]',
+              'border border-transparent',
               activeIndex === i
-                ? 'lg:w-[40%] scale-105 shadow-2xl'
+                ? 'lg:w-[40%] scale-105 shadow-blue-glow-lg border-blue-joust/20'
                 : 'lg:w-[33.33%] lg:scale-100 lg:shadow-none'
             )}
             onMouseEnter={() => setActiveIndex(i)}
