@@ -21,14 +21,14 @@ const FeaturedCard: FC<FeaturedCardProps> = ({ title, tag, images, description, 
   ];
 
   return (
-    <div className='w-full h-full bg-secondary-background border border-border shadow-lg rounded-3xl flex flex-col overflow-hidden'>
+    <div className='w-full h-full bg-secondary-background border border-border shadow-lg rounded-3xl flex flex-col overflow-hidden group'>
       <Header title={title} tag={tag} />
 
-      <div className='relative w-full h-[250px] sm:h-[350px] md:h-[450px] lg:h-[380px]'>
+      <div className='relative w-full h-[220px] sm:h-[280px] lg:h-[260px] overflow-hidden'>
         <Swiper
           modules={[Pagination, Autoplay]}
           pagination={{ clickable: true }}
-          autoplay={{ delay: 3000 }}
+          autoplay={{ delay: 3500 }}
           className='w-full h-full'
         >
           {validImages.map((src, idx) => (
@@ -37,15 +37,16 @@ const FeaturedCard: FC<FeaturedCardProps> = ({ title, tag, images, description, 
                 src={src}
                 alt={`${title}-${idx}`}
                 fill
-                className='object-cover rounded-2xl'
+                className='object-cover transition-transform duration-500 group-hover:scale-105'
               />
             </SwiperSlide>
           ))}
         </Swiper>
+        <div className='absolute inset-0 bg-gradient-to-t from-secondary-background/60 via-transparent to-transparent pointer-events-none z-10' />
       </div>
 
       {(description || tech || link) && (
-        <div className='p-4 flex flex-col gap-3'>
+        <div className='p-4 flex flex-col gap-3 flex-1'>
           {description && (
             <p className='text-sm text-secondary-foreground leading-relaxed line-clamp-3'>
               {description}
@@ -56,7 +57,7 @@ const FeaturedCard: FC<FeaturedCardProps> = ({ title, tag, images, description, 
               {tech.map((t) => (
                 <span
                   key={t}
-                  className='text-xs px-2 py-0.5 rounded-full border border-border text-secondary-foreground bg-primary-background'
+                  className='text-xs px-2 py-0.5 rounded-full border border-blue-joust/25 text-blue-joust/80 bg-blue-joust/5'
                 >
                   {t}
                 </span>
@@ -69,7 +70,7 @@ const FeaturedCard: FC<FeaturedCardProps> = ({ title, tag, images, description, 
               target='_blank'
               rel='noopener noreferrer'
               onClick={(e) => e.stopPropagation()}
-              className='text-xs font-semibold text-blue underline-offset-2 hover:underline w-fit'
+              className='mt-auto text-xs font-semibold px-3 py-1.5 rounded-full border border-blue-joust/40 text-blue-joust hover:bg-blue-joust/10 transition-colors w-fit'
             >
               View live →
             </a>

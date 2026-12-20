@@ -26,7 +26,10 @@ const Tooltip: FC<TooltipProps> = ({ image, title, bgColor }) => {
         <Image
           src={image}
           alt={title}
+          width={27}
+          height={27}
           className="w-full h-full overflow-clip object-contain"
+          unoptimized={typeof image === 'string' && (image as string).endsWith('.svg')}
         />
         {active && (
           <div className="absolute -top-6 bg-black/[0.2] py-0.5 px-1.5 rounded-2xl backdrop-blur-[6px] transition-all duration-200 ">

@@ -37,9 +37,15 @@ export const stackData = [
     stack: [
       {
         id: 3,
-        title: "Tailwind css",
+        title: "Tailwind CSS",
         image: TailwindImg,
         bgColor: "",
+      },
+      {
+        id: 10,
+        title: "WordPress",
+        image: "/assets/images/stack/wordpress.svg",
+        bgColor: "#fff",
       },
     ],
   },
@@ -54,7 +60,7 @@ export const stackData = [
       },
       {
         id: 6,
-        title: "nextJS",
+        title: "Next.js",
         image: nextjsImg,
         bgColor: "#fff",
       },
@@ -65,13 +71,13 @@ export const stackData = [
     stack: [
       {
         id: 7,
-        title: "NodeJS",
+        title: "Node.js",
         image: nodeImg,
         bgColor: "#fff",
       },
       {
         id: 8,
-        title: "expressJS",
+        title: "Express.js",
         image: expressImg,
         bgColor: "#fff",
       },
@@ -84,6 +90,18 @@ export const stackData = [
         id: 9,
         title: "MongoDB",
         image: mongodbImg,
+        bgColor: "#fff",
+      },
+      {
+        id: 11,
+        title: "MySQL",
+        image: "/assets/images/stack/mysql.svg",
+        bgColor: "#fff",
+      },
+      {
+        id: 12,
+        title: "MS SQL Server",
+        image: "/assets/images/stack/mssql.svg",
         bgColor: "#fff",
       },
     ],

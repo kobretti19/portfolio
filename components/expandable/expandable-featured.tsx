@@ -50,17 +50,16 @@ const ExpandableFeatured = () => {
 
   return (
     <>
-      <div className='w-full grid gap-y-8 lg:flex lg:justify-between lg:gap-x-4'>
+      <div className='w-full grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6'>
         {projectFinishedGalleryImages.map((featured, i) => (
           <div
             key={i}
             className={cn(
-              'relative w-full transition-all duration-300 ease-in-out cursor-pointer h-auto overflow-hidden rounded-lg',
-              'lg:origin-center lg:h-[540px]',
+              'relative w-full transition-all duration-300 ease-in-out cursor-pointer overflow-hidden rounded-3xl',
               'border border-transparent',
               activeIndex === i
-                ? 'lg:w-[40%] scale-105 shadow-blue-glow-lg border-blue-joust/20'
-                : 'lg:w-[33.33%] lg:scale-100 lg:shadow-none'
+                ? 'scale-[1.02] shadow-blue-glow-lg border-blue-joust/20'
+                : 'scale-100 shadow-none'
             )}
             onMouseEnter={() => setActiveIndex(i)}
             onMouseLeave={() => setActiveIndex(null)}
