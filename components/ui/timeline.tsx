@@ -7,7 +7,7 @@ interface TimelineProps {
 }
 
 export const Timeline: FC<TimelineProps> = ({ children }) => {
-  return <div className='flex flex-col gap-y-6'>{children}</div>;
+  return <div className='flex flex-col gap-y-6 pl-2'>{children}</div>;
 };
 
 interface TimelineItemProps {
@@ -29,6 +29,7 @@ export const TimelineItem: FC<TimelineItemProps> = ({
 }) => {
   return (
     <div className='flex flex-wrap gap-12 min-h justify-start relative'>
+      <span className='absolute -left-3 top-1.5 w-2 h-2 rounded-full bg-blue-joust opacity-80 hidden md:block' />
       <div
         className='h-auto flex-none break-words whitespace-pre'
         style={isCourse ? { width: '0' } : undefined}
@@ -36,7 +37,7 @@ export const TimelineItem: FC<TimelineItemProps> = ({
         <p className='text-secondary-foreground'>{date}</p>
       </div>
       <div
-        className='flex gap-x-2 '
+        className='flex gap-x-2'
         style={isCourse ? { transform: 'translateY(-45px)' } : undefined}
       >
         <div className='flex flex-col gap-0.5'>
@@ -70,7 +71,7 @@ const Body: FC<BodyProps> = ({ subTitle, tag, link }) => {
       <p className='text-sm font-normal leading-6 mt-1 hover:cursor-pointer'>
         {subTitle}
       </p>
-      {link && <FiArrowUpRight className='cursor-pointer hover:cursor-pointer' />}
+      {link && <FiArrowUpRight className='cursor-pointer hover:cursor-pointer text-blue-joust/70' />}
       {tag && (
         <div className='ms-2 rounded-[20px] bg-white/5 py-0.5 px-1.5'>
           <p className='text-[10px] font-normal text-secondary-foreground'>
