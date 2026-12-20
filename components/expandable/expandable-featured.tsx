@@ -69,6 +69,9 @@ const ExpandableFeatured = () => {
               title={featured.title}
               tag={featured.tag}
               images={featured.images}
+              description={(featured as { description?: string }).description}
+              tech={(featured as { tech?: string[] }).tech}
+              link={(featured as { link?: string }).link}
             />
           </div>
         ))}
