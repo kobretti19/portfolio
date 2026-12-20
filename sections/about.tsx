@@ -86,8 +86,8 @@ const AboutSection = () => {
           <EducationCard />
         </BentoItem>
 
-        {/* Row 4: Certifications full width */}
-        <BentoItem className='md:col-span-2 lg:col-span-3' id='certifications'>
+        {/* Row 4: Certifications 2/3 width */}
+        <BentoItem className='md:col-span-2' id='certifications'>
           <CertificationsCard />
         </BentoItem>
       </motion.div>

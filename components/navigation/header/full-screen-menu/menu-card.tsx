@@ -13,28 +13,25 @@ export default function MenuCard({ close }: { close: () => void }) {
   };
 
   return (
-    <div className='w-full h-auto min-h-[427px] gap-[70px] bg-[#1e36ea] rounded-[10px] flex-col justify-between items-start flex relative overflow-hidden pt-10 px-[25px] pb-5 shadow-md'>
-      {/*Header*/}
+    <div className='w-full h-auto min-h-[427px] gap-[70px] bg-[#0d1a3a] rounded-[10px] flex-col justify-between items-start flex relative overflow-hidden pt-10 px-[25px] pb-5 shadow-md border border-blue-joust/20'>
       <div className='w-full flex relative justify-between items-center'>
         <div className='uppercase font-bold text-2xl text-white'>
-          Who is Martin ?
+          Who is Martin?
         </div>
         <HeadingAnimatedSvg animated text='LEARN MORE ABOUT MARTIN PETROSKI' />
       </div>
-      {/*Menu*/}
       <div className='z-40 w-full flex flex-col gap-y-[5px] justify-center items-start relative'>
         {myLinks.map((link, i) => (
           <button
             key={i}
             type='button'
             onClick={() => handleClick(link.link)}
-            className='text-[#fdf825] uppercase text-[52px] font-bold leading-[85%] transition-colors duration-75 hover:text-white text-left'
+            className='text-white uppercase text-[52px] font-bold leading-[85%] transition-colors duration-75 hover:text-blue-joust text-left'
           >
             {link.title}
           </button>
         ))}
       </div>
-      {/*Image shade*/}
       <Image
         src={ShadeImg}
         alt=''
@@ -45,36 +42,10 @@ export default function MenuCard({ close }: { close: () => void }) {
 }
 
 const myLinks = [
-  {
-    title: 'About',
-    link: '#about',
-  },
-  {
-    title: 'Background',
-    link: '#background',
-  },
-  {
-    title: 'Courses',
-    link: '#certifications',
-  },
-  {
-    title: 'EXPERIENCE',
-    link: '#experience',
-  },
-  {
-    title: 'EDUCATION',
-    link: '#education',
-  },
-  {
-    title: 'CERTIFICATIONS',
-    link: '#certifications',
-  },
-  {
-    title: 'TECH STACK',
-    link: '#stack',
-  },
-  {
-    title: 'Gallery',
-    link: '#about',
-  },
+  { title: 'About', link: '#about' },
+  { title: 'Background', link: '#background' },
+  { title: 'Experience', link: '#experience' },
+  { title: 'Education', link: '#education' },
+  { title: 'Certifications', link: '#certifications' },
+  { title: 'Tech Stack', link: '#stack' },
 ];

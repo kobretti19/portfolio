@@ -16,12 +16,11 @@ export default function FullScreenMenu({ close }: { close: () => void }) {
       className='h-screen w-full bg-black fixed top-0 right-0 text-primary-foreground z-40 font-oswald'
     >
       <div className='relative w-full pl-[5%]'>
-        {/*Profile*/}
         <div className='absolute top-8'>
           <Profile />
         </div>
       </div>
-      {/*Menu and card*/}
+
       <div className='absolute bottom-32 w-full lg:px-[5%]'>
         <div
           className='grid relative'
@@ -36,58 +35,52 @@ export default function FullScreenMenu({ close }: { close: () => void }) {
               />
             ))}
           </div>
-          {/*Menu about card*/}
           <MenuCard close={close} />
         </div>
       </div>
-      {/*Footer links*/}
+
       <div className='w-[95%] pl-[5%] absolute bottom-8'>
-        <div className='flex flex-wrap items-center justify-between uppercase text-white'>
-          {/*----Left--------------*/}
-          <div className='flex items-center gap-4'>
-            <Link href='/'>LEGAL NOTICE</Link>
-            <Link href='/'>404</Link>
-            <Link href='/'>LEGALSTYLE</Link>
+        <div className='flex flex-wrap items-center justify-between text-sm uppercase text-white/60'>
+          <div className='flex items-center gap-2'>
+            <span className='w-1.5 h-1.5 rounded-full bg-green-benzol inline-block' />
+            <span>Available for work</span>
           </div>
-          {/*----Middle--------------*/}
-          <div className='flex items-center gap-4'>
-            <Link href='/'>LINKEDIN</Link>
-            <Link href='/'>UDEMY</Link>
-            <Link href='/'>YOUTUBE</Link>
-            <Link href='/'>INSTAGRAM</Link>
-            <Link href='/'>TWITTER</Link>
+          <div className='flex items-center gap-6'>
+            <Link
+              href='https://www.linkedin.com/in/martin-petroski-543443336/'
+              target='_blank'
+              className='hover:text-white transition-colors'
+            >
+              LinkedIn
+            </Link>
+            <Link
+              href='https://github.com/kobretti19'
+              target='_blank'
+              className='hover:text-white transition-colors'
+            >
+              GitHub
+            </Link>
+            <Link
+              href='https://www.instagram.com/martin.petroski/'
+              target='_blank'
+              className='hover:text-white transition-colors'
+            >
+              Instagram
+            </Link>
           </div>
-          {/*----rIGHT--------------*/}
-          <div className='flex items-center gap-4'>
-            <Link href='/'>©2025</Link>
-          </div>
+          <div>©2026</div>
         </div>
       </div>
-      {/*Curve svg effect*/}
+
       <Curve />
     </motion.div>
   );
 }
 
 const navItems = [
-  {
-    title: 'Home',
-    href: '#home',
-  },
-  {
-    title: 'Featured',
-    href: '#featured',
-  },
-  {
-    title: 'About',
-    href: '#about',
-  },
-  {
-    title: 'Projects',
-    href: '#projects',
-  },
-  {
-    title: 'Contact',
-    href: '#contact',
-  },
+  { title: 'Home', href: '#home' },
+  { title: 'Featured', href: '#featured' },
+  { title: 'About', href: '#about' },
+  { title: 'Stack', href: '#stack' },
+  { title: 'Contact', href: '#contact' },
 ];

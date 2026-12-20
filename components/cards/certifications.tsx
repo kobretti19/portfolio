@@ -1,20 +1,29 @@
+import Link from 'next/link';
 import Card from '../ui/card';
-import { Timeline, TimelineItem } from '../ui/timeline';
+import { FiArrowUpRight } from 'react-icons/fi';
 
 export default function CertificationsCard() {
   return (
     <Card title='Certifications'>
-      <Timeline>
-        {certificationsData.map((ex, i) => (
-          <TimelineItem
+      <div className='grid grid-cols-1 sm:grid-cols-2 gap-3 mt-1'>
+        {certificationsData.map((cert, i) => (
+          <div
             key={i}
-            date={ex.date}
-            title={ex.title}
-            subTitle={ex.subTitle}
-            link={ex.link}
-          />
+            className='flex flex-col gap-1 p-3 rounded-xl bg-primary-background/40 border border-border hover:border-blue-joust/25 transition-colors group'
+          >
+            <span className='text-xs text-blue-joust/70 font-pixel'>{cert.date}</span>
+            <p className='text-sm font-medium text-primary-foreground leading-snug'>{cert.title}</p>
+            <div className='flex items-center gap-1 mt-auto pt-1'>
+              <p className='text-xs text-secondary-foreground'>{cert.subTitle}</p>
+              {cert.link && (
+                <Link href={cert.link} target='_blank' onClick={(e) => e.stopPropagation()}>
+                  <FiArrowUpRight className='text-blue-joust/70 hover:text-blue-joust transition-colors flex-shrink-0' />
+                </Link>
+              )}
+            </div>
+          </div>
         ))}
-      </Timeline>
+      </div>
     </Card>
   );
 }
@@ -22,22 +31,21 @@ export default function CertificationsCard() {
 const certificationsData = [
   {
     date: '2014 - 2015',
-    title: 'CCNA EXPLORATION: ROUTING PROTOCOLS AND CONCEPTS',
-    subTitle: 'UNIVERSITY ST. KLIMENT OHRIDSKI - BITOLA',
+    title: 'CCNA Exploration: Routing Protocols and Concepts',
+    subTitle: 'University St. Kliment Ohridski - Bitola',
     link: 'Cisco_Certificate_Routing_Protocols_and_Concepts.pdf',
   },
   {
     date: '2014 - 2015',
-    title: 'CCNA EXPLORATION:NETWORK FUNDAMENTALS',
-    subTitle: 'UNIVERSITY ST. KLIMENT OHRIDSKI - BITOLA',
+    title: 'CCNA Exploration: Network Fundamentals',
+    subTitle: 'University St. Kliment Ohridski - Bitola',
     link: 'Cisco_Certificate_Network.pdf',
   },
   {
     date: '2024 - 2025',
-    title: 'Java Script developer on the web application',
+    title: 'JavaScript Web Application Developer',
     subTitle: 'Javascript Academy Skopje',
   },
-
   {
     date: '2024 - 2025',
     title: 'Practical Linux Command Line 2.0',
@@ -58,14 +66,14 @@ const certificationsData = [
   },
   {
     date: '2025',
-    title: 'Microsoft Excel : Business Intelligence w/ Power Query & DAX',
+    title: 'Excel BI: Power Query & DAX',
     subTitle: 'Udemy',
     link: 'https://www.udemy.com/certificate/UC-73912a56-f881-43a4-9510-4f9f1c712639/',
   },
   {
     date: '2025',
     title: 'Analyzing Data with Excel and Essential Statistics',
-    subTitle: 'Semos education',
+    subTitle: 'Semos Education',
     link: 'Excel 2025.pdf',
   },
   {
@@ -74,11 +82,10 @@ const certificationsData = [
     subTitle: 'Udemy',
     link: 'https://www.udemy.com/certificate/UC-9aabee0d-e50f-4dd4-95ce-811983945964/',
   },
-
   {
     date: '2025',
-    title: 'PL-300: Design and manage analytics solutions using Power BI',
-    subTitle: 'Semos education',
+    title: 'PL-300: Design and manage analytics solutions with Power BI',
+    subTitle: 'Semos Education',
     link: 'Martin Petroski- certificate PowerBI.pdf',
   },
 ];
