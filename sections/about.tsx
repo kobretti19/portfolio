@@ -1,3 +1,7 @@
+'use client';
+
+import { motion, useInView } from 'framer-motion';
+import { useRef } from 'react';
 import BackgroundCard from '@/components/cards/background';
 import CertificationsCard from '@/components/cards/certifications';
 import EducationCard from '@/components/cards/education';
@@ -8,42 +12,85 @@ import ResumeCard from '@/components/cards/resume';
 import StackCard from '@/components/cards/stack';
 import Heading from '@/components/heading/heading';
 
+const containerVariants = {
+  hidden: {},
+  show: {
+    transition: {
+      staggerChildren: 0.08,
+    },
+  },
+};
+
+const itemVariants = {
+  hidden: { opacity: 0, y: 24 },
+  show: {
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.45, ease: [0.22, 1, 0.36, 1] },
+  },
+};
+
+const BentoItem = ({
+  children,
+  className = '',
+  id,
+}: {
+  children: React.ReactNode;
+  className?: string;
+  id?: string;
+}) => (
+  <motion.div variants={itemVariants} className={className} id={id}>
+    {children}
+  </motion.div>
+);
+
 const AboutSection = () => {
+  const ref = useRef(null);
+  const isInView = useInView(ref, { once: true, margin: '-80px' });
+
   return (
     <div className='pt-24 px-3 lg:px-8 scroll-mt-8' id='about'>
       <Heading number='02' title_1='About' title_2='Me' />
-      <div className='space-y-4 py-8'>
-        <div className='space-y-4 md:grid md:grid-cols-2 md:gap-4 md:space-y-0 2xl:grid-cols-3'>
-          {/* { Me card} */}
-          <MeCard />
-          <ResumeCard />
-          <div id='background' className='scroll-mt-8'>
-            <BackgroundCard />
-          </div>
-        </div>
 
-        <div className='space-y-4 md:grid md:grid-cols-2 md:gap-4 md:space-y-0 2xl:grid-cols-3'>
-          <div className='space-y-4'>
-            <div id='projects' className='scroll-mt-8'>
-              <ProjectsCard />
-            </div>
-            <div id='certifications' className='scroll-mt-8'>
-              <CertificationsCard />
-            </div>
-          </div>
-          <div className='space-y-4'>
-            <div id='stack' className='scroll-mt-8'>
-              <StackCard />
-            </div>
-            <div id='experience' className='scroll-mt-8'>
-              <ExperienceCard />
-            </div>
-            <div id='education' className='scroll-mt-8'>
-              <EducationCard />
-            </div>
-          </div>
-        </div>
-      </div>
+      <motion.div
+        ref={ref}
+        variants={containerVariants}
+        initial='hidden'
+        animate={isInView ? 'show' : 'hidden'}
+        className='grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 py-8'
+      >
+        {/* Row 1: Background (wide) + Resume */}
+        <BentoItem className='md:col-span-2 lg:col-span-2' id='background'>
+          <BackgroundCard />
+        </BentoItem>
+        <BentoItem>
+          <ResumeCard />
+        </BentoItem>
+
+        {/* Row 2: MeCard + Stack (wide) */}
+        <BentoItem>
+          <MeCard />
+        </BentoItem>
+        <BentoItem className='md:col-span-1 lg:col-span-2' id='stack'>
+          <StackCard />
+        </BentoItem>
+
+        {/* Row 3: Experience + Projects + Education */}
+        <BentoItem id='experience'>
+          <ExperienceCard />
+        </BentoItem>
+        <BentoItem id='projects'>
+          <ProjectsCard />
+        </BentoItem>
+        <BentoItem id='education'>
+          <EducationCard />
+        </BentoItem>
+
+        {/* Row 4: Certifications (full width) */}
+        <BentoItem className='md:col-span-2 lg:col-span-3' id='certifications'>
+          <CertificationsCard />
+        </BentoItem>
+      </motion.div>
     </div>
   );
 };
