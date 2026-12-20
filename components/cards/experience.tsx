@@ -3,7 +3,7 @@ import { Timeline, TimelineItem } from "../ui/timeline";
 
 export default function ExperienceCard() {
   return (
-    <Card title="My Experience">
+    <Card title="My Experience" className="h-full">
       <Timeline>
         {experienceData.map((ex, i) => (
           <TimelineItem

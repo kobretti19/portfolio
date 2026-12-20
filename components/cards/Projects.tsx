@@ -3,7 +3,7 @@ import { Timeline, TimelineItem } from "../ui/timeline";
 
 export default function ProjectsCard() {
   return (
-    <Card title="My Projects">
+    <Card title="My Projects" className="h-full">
       <Timeline>
         {projectsData.map((project, i) => (
           <TimelineItem

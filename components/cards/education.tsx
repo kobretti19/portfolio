@@ -3,7 +3,7 @@ import { Timeline, TimelineItem } from '../ui/timeline';
 
 export default function EducationCard() {
   return (
-    <Card title='Education'>
+    <Card title='Education' className='h-full'>
       <Timeline>
         {educationData.map((ex, i) => (
           <TimelineItem

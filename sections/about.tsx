@@ -75,20 +75,24 @@ const AboutSection = () => {
           <StackCard />
         </BentoItem>
 
-        {/* Row 3: Experience + Projects + Education */}
-        <BentoItem id='experience'>
-          <ExperienceCard />
+        {/* Row 3: Experience + Education equal side by side */}
+        <BentoItem className='lg:col-span-3 md:col-span-2'>
+          <div className='grid grid-cols-1 md:grid-cols-2 gap-4 h-full items-stretch'>
+            <div id='experience' className='h-full'>
+              <ExperienceCard />
+            </div>
+            <div id='education' className='h-full'>
+              <EducationCard />
+            </div>
+          </div>
+        </BentoItem>
+
+        {/* Row 4: Certifications (2/3) + Projects (1/3) */}
+        <BentoItem className='md:col-span-1 lg:col-span-2' id='certifications'>
+          <CertificationsCard />
         </BentoItem>
         <BentoItem id='projects'>
           <ProjectsCard />
-        </BentoItem>
-        <BentoItem id='education'>
-          <EducationCard />
-        </BentoItem>
-
-        {/* Row 4: Certifications 2/3 width */}
-        <BentoItem className='md:col-span-2' id='certifications'>
-          <CertificationsCard />
         </BentoItem>
       </motion.div>
     </div>

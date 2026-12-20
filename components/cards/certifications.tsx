@@ -4,7 +4,7 @@ import { FiArrowUpRight } from 'react-icons/fi';
 
 export default function CertificationsCard() {
   return (
-    <Card title='Certifications'>
+    <Card title='Certifications' className='h-full'>
       <div className='grid grid-cols-1 sm:grid-cols-2 gap-3 mt-1'>
         {certificationsData.map((cert, i) => (
           <div
