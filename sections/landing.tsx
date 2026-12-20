@@ -30,7 +30,7 @@ const LandingSection = () => {
             <span>Crafting</span>
           </div>
           <div className="relative">
-            <span>Brilliance</span>
+            <span className="text-blue-joust">Brilliance</span>
             <div className="text-[1rem] leading-[1.4rem] tracking-[-0.07rem] absolute top-[14vw] lg:top-[10vw] 2xl:top-[9rem] left-0 2xl:left-[57rem] w-[30rem] uppercase font-normal">
               <span>Empowering innovation</span>
               <br />
