@@ -38,6 +38,10 @@ module.exports = {
       backgroundImage: {
         grain: "url(/assets/images/noisy-background.png)",
       },
+      boxShadow: {
+        'blue-glow': '0 0 24px rgba(86, 172, 255, 0.12)',
+        'blue-glow-lg': '0 0 40px rgba(86, 172, 255, 0.2)',
+      },
       animation: {
         "noisy-bg": "noise 1s steps(2) infinite",
       },
